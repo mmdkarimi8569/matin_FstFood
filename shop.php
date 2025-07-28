@@ -103,51 +103,6 @@ include ("./header.php");
   <!-- اسکریپت SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- اسکریپت آژاکس خرید -->
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.btn-add-to-cart').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        var id = this.getAttribute('data-id');
-        var title = this.getAttribute('data-title');
-        var price = this.getAttribute('data-price');
-        var btnEl = this;
-        btnEl.disabled = true;
-
-        fetch('add_to_cart.php', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: 'product_id=' + encodeURIComponent(id) +
-                '&product_title=' + encodeURIComponent(title) +
-                '&product_price=' + encodeURIComponent(price)
-        })
-        .then(res => res.json())
-        .then(data => {
-          btnEl.disabled = false;
-          if(data.success) {
-            Swal.fire({
-              toast: true,
-              position: 'bottom-end',
-              icon: 'success',
-              title: 'کالا به سبد خرید اضافه شد!',
-              showConfirmButton: false,
-              timer: 1600,
-              timerProgressBar: true
-            });
-            document.getElementById('cart-total-amount').textContent = data.total;
-          } else {
-            Swal.fire('خطا!', data.message || 'یک خطا رخ داد', 'error');
-          }
-        });
-      });
-    });
-    
-    // می‌تونی روی دکمه خرید پایینی کلیک خاص بذاری مثلا ارسال به پرداخت
-    document.getElementById('cart-checkout').addEventListener('click',function(){
-        alert('درگاه پرداخت پیاده‌سازی شود!');
-    });
-  });
-  </script>
 </body>
 </html>
 <?php
