@@ -1,0 +1,516 @@
+* {margin: 0;}
+
+
+
+a {
+    margin: 20px;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+   
+}
+
+.container {
+    height: 500px;
+    background-color: aqua;
+    
+}
+
+footer {
+    height: 160px;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    text-align: left;
+}
+
+.register {height: 400px;
+background-color: bisque;
+text-align: center;
+padding: 10px;}
+
+.login {
+    height: 400px;
+    background-color: bisque;
+    text-align: center; 
+    padding: 10px;
+}
+.panel {
+    text-align: center;
+    padding: 70px;
+    border-inline-end-color: rgb(214, 129, 0);
+    border-radius: 19%;
+    border-color: gold;
+    
+}
+.login_backgrand {
+   background-image:url('/php/login_wall.webp');
+   background-repeat: no-repeat;
+   background-attachment: fixed; 
+   background-size: 100% 100%;
+
+}
+.menu{
+    border: 10px rgb(214, 175, 0);
+    direction: rtl;
+    padding:5px;
+    margin-bottom: 3px;
+
+    
+}
+
+
+@media (max-width: 600px) {
+    .header-content { flex-direction: column; padding: 12px; }
+    nav { flex-direction: column; gap: 10px; }
+    .logo { justify-content: center; width: 100%; }
+}
+header {
+    background-image: url('../php/login_wall.webp');
+    background-size: cover;
+    background-position: center;
+    height: 130px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .header-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 100%;
+    direction: rtl;
+  }
+  
+  /* چینش آیتم‌های منو و اختصاص فضای درست */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+  }
+  
+  nav a {
+    color: rgb(240, 227, 218);
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 8px 18px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .oz{
+    color: rgb(240, 227, 218);
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 8px 18px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  nav a:hover {
+    background: rgba(255,152,0,0.2);
+    color: rgb(255, 104, 3);
+  }
+  .oz:hover {
+    background: rgba(255,152,0,0.2);
+    color: rgb(255, 104, 3);
+  }
+  
+  .home-icon svg {
+    height: 40px !important;
+    width: 40px !important;
+    vertical-align: middle;
+    background: none !important;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(240, 227, 218);
+  }
+  
+  .logo img {
+    height: 60px;
+    padding-left: 6px;
+  }
+  .food-list {
+    margin: 40px auto;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    direction: rtl;
+    
+    
+}
+
+.food-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 18px 22px;
+    gap: 24px;
+    background: #fffdf8;
+    border-radius: 20px;
+    border: 2.4px solid #ffaa2b;
+    box-shadow: 0 2px 12px #ffb3410d;
+    transition: box-shadow 0.2s;
+}
+
+.food-row:hover {
+    box-shadow: 0 6px 24px #f19100e3;
+}
+
+.food-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 1px 8px #ffb34132;
+    /* همیشه راست قرار بگیره */
+    order: 1;
+}
+.food-item:hover {
+  background: rgba(255,152,0,0.2);
+  color: rgb(255, 104, 3);
+  box-shadow: 0 6px 24px #f19100e3;
+}
+
+.food-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    align-items: flex-start;
+    min-width: 0;
+    order: 2;
+    padding-right: 6px;
+}
+
+.food-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff9100;
+    margin-bottom: 6px;
+}
+.food-desc {
+    font-size: 1rem;
+    color: #656565;
+    opacity: 0.89;
+}
+
+.food-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #df8100;
+    min-width: 108px;
+    text-align: center;
+    order: 3;
+}
+.food-search-input {
+  font-size: 1.1rem;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #ffaa2b;
+  outline: none;
+  width: 60%;
+  margin-left: 8px;
+  background: #fffdfa;
+  transition: border-color 0.2s;
+}
+.food-search-input:focus {
+  border-color: #ff9000;
+}
+.food-search-btn img {
+  filter: brightness(97%) saturate(125%);
+  transition: filter 0.3s;
+}
+.food-search-btn:hover img {
+  filter: brightness(110%) saturate(180%);
+}
+.input-select {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1.3px solid #ffaa2b;
+  font-size: 1.05rem;
+  margin-bottom: 11px;
+}
+.menu-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.food-item {
+  background: #ffe1a1;
+  padding: 12px;
+  border-radius: 14px;
+  width: 180px;
+  box-shadow: 0 1px 4px #dadada;
+  text-align: center;
+}
+
+.food-title {
+  margin: 8px 0 2px 0;
+  font-weight: bold;
+}
+.food-price {
+  color: #d87d09;
+  font-weight: bold;
+}
+.menu-empty {
+  color: #ff0000;
+  margin: 10px 0;
+}
+.food-type-select {
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+.menu-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 32px 24px; /* فاصله افقی و عمودی */
+  margin: 30px 0 0 0;
+}
+.type-page-title {
+  font-family: inherit;
+  font-size: 27px;
+  color: #b27d16;
+  font-weight: bold;
+  text-align: right;
+  margin: 25px 0 24px 0;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #ffd195;
+  padding-bottom: 7px;
+  width: 100%;
+  display: block;
+}
+.type-card {
+  background: #fff5e1;
+  border: 1px solid #ffd195;
+  border-radius: 15px;
+  box-shadow: 0 2px 12px #ffd67247;
+  width: 250px;
+  min-height: 320px;
+  padding: 18px 12px 15px 12px;
+  transition: box-shadow 0.3s;
+  text-align: center;
+  position: relative;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+.type-card:hover {
+  box-shadow: 0 6px 32px #ffe0a145;
+}
+.food-img-main {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 9px;
+  background: #ffeed4;
+}
+.food-title {
+  font-size: 19px;
+  color: #b27d16;
+  font-weight: bold;
+  margin: 10px 0 7px 0;
+  letter-spacing: 0.7px;
+}
+.food-price {
+  font-size: 15px;
+  color: #d3881c;
+  font-family: 'Vazirmatn', Vazir, Tahoma;
+  margin-bottom: 7px;
+}
+.food-info {
+  font-size: 14px;
+  color: #575757;
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+.form-page-wrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff7e6;  /* نزدیک به بقیه صفحات */
+}
+.form-card {
+  background: #fff6e1;
+  border: 1.5px solid #ffd99d;
+  border-radius: 16px;
+  padding: 34px 28px 26px 28px;
+  width: 98%;
+  max-width: 390px;
+  box-shadow: 0 6px 24px #ffd6723c;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+.form-title {
+  color: #cf9921;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 26px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  border-bottom: 1.5px solid #ffd287;
+  padding-bottom: 10px;
+}
+.form-group {
+  margin-bottom: 21px;
+}
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #b27d16;
+  font-weight: 500;
+  font-size: 15px;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #ffd195;
+  border-radius: 7px;
+  background: #fff;
+  color: #8f6b13;
+  font-size: 16px;
+  transition: border 0.15s;
+  outline: none;
+  font-family: inherit;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: #ffc13c;
+  box-shadow: 0 0 0 1.5px #ffc13c55;
+}
+.form-button {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  background: linear-gradient(90deg, #ffcc77 30%, #ffd195 100%);
+  color: #a06106;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 9px #fee5ac4d;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.form-button:hover {
+  background: linear-gradient(90deg, #ffd195 10%, #ffcc77 88%);
+  color: #684604;
+}
+.form-note {
+  color: #a88737;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 18px;
+}
+.form-error {
+  color: #a7402a;
+  background: #ffd8ce;
+  border:1px solid #fac1b7;
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+.form-success {
+  color: #11723c;
+  background: #d3fde1;
+  border: 1px solid #abedcb;
+  border-radius:6px;
+  padding:10px 15px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+/* مخصوص دیتااپلود کالا */
+.form-upload {
+  border: 1.2px dashed #e0a63a;
+  background: #fffdf6;
+  border-radius: 6px;
+  padding: 12px 8px;
+  text-align: center;
+  color: #bca463;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+input[type="file"] {
+  color: #bca463;
+  font-size: 14px;
+}
+#cart-bar {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 100vw;
+  background: #fffbea;
+  box-shadow: 0 -2px 16px rgba(255,112,67,0.08);
+  border-top: 2px solid #FFD180;
+  z-index: 99999;
+  padding: 9px 17px 7px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+}
+
+#cart-list {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.cart-item {
+  background: #FFCC80;
+  color: #444;
+  border-radius: 8px;
+  padding: 4px 11px;
+  margin: 2px 0;
+  font-size: 1rem;
+}
+.empty-cart {
+  color: #aaa;
+}
+
+#cart-total {
+  font-size: 1.09rem;
+  background: #FF7043;
+  color: #fff;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-weight: bold;
+  margin-right: 11px;
+  box-shadow: 0 2px 8px #FFD18033;
+}
+
+.btn-add-to-cart {
+  margin-right: 20px;
+  background: #FF7043;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .16s;
+  vertical-align: top;
+  margin-top: -2px;
+}
+.btn-add-to-cart:hover {
+  background: #FFA040;
+}
+.food-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
