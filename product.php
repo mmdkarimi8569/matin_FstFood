@@ -16,6 +16,7 @@ $result = mysqli_query($link, $query);
 if ($result && $row = mysqli_fetch_assoc($result)) {
     $img = !empty($row['pic']) ? htmlspecialchars($row['pic']) : "img/noimage.png";
 ?>
+<link rel="stylesheet" href="./css/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
     body{
