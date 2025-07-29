@@ -161,7 +161,7 @@ a {
 }
 
 footer {
-    height: 160px;
+    height: 210px;
     background-color: rgb(0, 0, 0);
     color: white;
     text-align: left;
@@ -698,4 +698,18 @@ input[type="file"] {
     max-width: 38px;
     width: auto;
   }
+}
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.main-content {
+  min-height: calc(100vh - [ارتفاع فوتر به px]);
+}
+
+/* مثال: اگر فوترت 70px ارتفاع دارد */
+.main-content {
+  min-height: calc(100vh - 70px);
 }
