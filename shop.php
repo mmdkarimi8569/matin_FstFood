@@ -1,7 +1,5 @@
 <?php
-
 include ("./header.php");
-
 ?>
 <!DOCTYPE html>
 <html lang="fa">
@@ -131,9 +129,35 @@ include ("./header.php");
 <br>
 <br>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <!-- اسکریپت آژاکس خرید -->
-</body>
-</html>
-<?php
+<script>
+document.querySelectorAll('.s_no_cart-buy-btn').forEach(btn => {
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    let id = this.dataset.id;
+    fetch('remove_from_cart.php', {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:'id=' + encodeURIComponent(id)
+    })
+    .then(res => res.text())
+    .then(txt => {
+      if (txt.trim() === "ok") {
+        Swal.fire({
+          toast:true,
+          position:'bottom-end',
+          icon:'success',
+          title:'یک عدد کم شد',
+          showConfirmButton:false,
+          timer:1100
+        }).then(()=> window.location.reload());
+      } else {
+        Swal.fire('خطا', txt, 'error');
+        console.log("Server says: " + txt);
+      }
+    });
+  });
+});
+</script>
+<?
 include ("./footer.php");
 ?>
