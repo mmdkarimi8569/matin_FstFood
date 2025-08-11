@@ -81,6 +81,21 @@ include ("./header.php");
 <div class="cart-container">
     <?php
     $total = 0;
+    if (empty($_SESSION['cart'])) {
+        echo '<div style="
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            height:60vh;
+            font-size:26px;
+            color:#666;
+        ">
+        🛒 سبد خرید خالی است
+        </div>';
+        exit;
+    }
+    else
+    
     foreach ($_SESSION['cart'] as $item) {
       $total += $item['price'] * $item['qty'];
     ?>
