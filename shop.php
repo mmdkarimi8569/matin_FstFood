@@ -71,6 +71,33 @@ include ("./header.php");
     transition: background .13s;
 }
 .cart-buy-btn:hover { background: linear-gradient(90deg,#ffd194 5%,#ffcc77 85%);}
+.no_cart-buy-btn {
+    background: linear-gradient(90deg,rgb(255, 30, 0) 40%,rgb(255, 102, 0) 95%);
+    color: rgb(206, 176, 172);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 2px 7px #fee5ac42;
+    cursor: pointer;
+    transition: background .13s;
+}
+.no_cart-buy-btn:hover { background: linear-gradient(90deg,rgb(226, 65, 44) 5%,rgb(226, 117, 44) 85%);}
+.s_no_cart-buy-btn {
+    background: linear-gradient(90deg,rgb(255, 30, 0) 40%,rgb(255, 102, 0) 95%);
+    color: rgb(206, 176, 172);
+    border: none;
+    border-radius: 8px;
+    padding-left: 8px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 2px 7px #fee5ac42;
+    cursor: pointer;
+    transition: background .13s;
+    right:8px; 
+}
+.s_no_cart-buy-btn:hover { background: linear-gradient(90deg,rgb(226, 65, 44) 5%,rgb(226, 117, 44) 85%);}
 </style>
 </head>
 <body>
