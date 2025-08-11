@@ -99,9 +99,13 @@ include ("./header.php");
     foreach ($_SESSION['cart'] as $item) {
       $total += $item['price'] * $item['qty'];
     ?>
+    <form action="remove_from_cart.php" method="post" style="display:inline;" class="remove-item">
     <div class="cart-item">
         <div class="cart-info">
-            <?= htmlspecialchars($item['title']) ?> × <?= $item['qty'] ?><br>
+            <?= htmlspecialchars($item['qty']) ?> عدد <?= $item['title'] ?><br>
+            
+        <button  data-id="<?= $item['id'] ?>" class="s_no_cart-buy-btn" type="submit" 
+        >حذف</button>
             <span style="font-size:13.5px;color:#b08f3a;">
                 <?= number_format($item['price']) ?> تومان
             </span>
@@ -109,13 +113,23 @@ include ("./header.php");
         <!-- <img src="uploads/<?= htmlspecialchars($item['pic']) ?>" class="cart-img" alt=""> -->
         <img src=<?= htmlspecialchars($item['pic']) ?> style="width:32px;height:32px;vertical-align:middle;border-radius:7px;">
     </div>
+    </form>
     <?php }?>
     <div class="cart-footer-row">
         <div class="cart-total">جمع کل: <?= number_format($total) ?> تومان</div>
-        <button class="cart-buy-btn">خرید</button>
+        <form action="reset.php" method="post" style="display:inline;">
+        <button class="no_cart-buy-btn" type="submit">حذف</button>
+        </form>
+        <form action="buy.php" method="post" style="display:inline;">
+        <button class="cart-buy-btn" type="submit">خرید</button>
+        
+        </form>
+        
     </div>
 </div>
-  <!-- اسکریپت SweetAlert2 -->
+
+<br>
+<br>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- اسکریپت آژاکس خرید -->
 </body>
