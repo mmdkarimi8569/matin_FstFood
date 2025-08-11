@@ -1,3 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    
+</body>
+</html>
 <?php
 session_start();
 $id = (int)$_POST['product_id'];
@@ -23,8 +35,16 @@ foreach ($_SESSION['cart'] as $item) {
     $total += $item['price'] * $item['qty'];
 }
 ?>
-<script type="text/javascript">
-location.replace("menu.php");
+    <script>
+         Swal.fire({
+        position: 'center',
+        icon: 'success',
+        title: 'کالا به سبد خرید اضافه شد!',
+        showConfirmButton: false,
+        timer: 1500
+    }).then(() => {
+    location.replace("menu.php")
+});
   // document.addEventListener'DOMContentLoaded', function() 
   //   document.querySelectorAll('.btn-add-to-cart').forEach(function(btn) {
   //     btn.addEventListener('click', function(e) {
