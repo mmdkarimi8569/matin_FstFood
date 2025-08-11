@@ -19,37 +19,83 @@ if ($result && $row = mysqli_fetch_assoc($result)) {
 <link rel="stylesheet" href="./css/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
-    body{
-background: #fff7e6;
+   .product-page {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: #fff7e6; /* رنگ پس‌زمینه هماهنگ با سایت */
+    border: 1.5px solid #ffd195;
+    border-radius: 14px;
+    padding: 24px;
+    gap: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 4px 14px rgba(255, 191, 97, 0.15);
+}
 
-    }
-.product-page-wrapper {
-  min-height: 60vh; display: flex; align-items: center; justify-content: center; background: #fff7e6;
+.product-image {
+    flex: 0 0 200px;
+    text-align: center;
 }
-.product-card {
-  background: #fff6e1; border: 1.5px solid #ffd99d; border-radius: 16px;
-  padding: 28px 28px 24px 28px; width: 98%; max-width: 420px;
-  box-shadow: 0 6px 24px #ffd6723c; font-family: 'Vazirmatn', Tahoma, sans-serif;
-  text-align: center;
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(255, 193, 60, 0.3);
+    background: #ffeed4;
 }
-.product-img {
-  width: 160px; border-radius: 14px; margin-bottom: 12px; border: 1px solid #ffe2a4;
-  box-shadow: 0 2px 10px #ffeec488;
+
+.product-details {
+    flex: 1;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
+
 .product-title {
-  color: #cf9921; font-size: 25px; font-weight: bold; margin-bottom: 12px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #b27d16;
+    margin-bottom: 12px;
 }
-.product-code {
-  font-size: 15px; color: #ae890c; margin-bottom: 10px;
+
+.product-info {
+    font-size: 1rem;
+    color: #575757;
+    line-height: 1.6rem;
 }
-.product-desc {
-  font-size: 15px; color: #6c5737; margin-bottom: 18px; line-height: 1.7;
+
+.product-buy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
 }
-.product-price-row {
-  display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px;
-}
+
 .product-price {
-  font-size: 22px; font-weight: bold; color: #986102; letter-spacing:1.2px; background: #fffbe4; padding: 6px 13px; border-radius: 8px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #df8100;
+}
+
+.product-buy button {
+    background: linear-gradient(90deg, #ffcc77, #ffd195);
+    color: #a06106;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 9px rgba(255, 180, 24, 0.25);
+    transition: background 0.2s;
+}
+
+.product-buy button:hover {
+    background: linear-gradient(90deg, #ffd195, #ffcc77);
 }
 .add-cart-btn {
   display: flex; align-items: center; gap:8px; padding: 8px 22px;
@@ -64,13 +110,14 @@ background: #fff7e6;
 <br>
 <br>
 
-<div class="product-page-wrapper">
-  <div class="product-card">
+<div class="product-page">
+  <div class="product-image">
     <img src="<?= $img ?>" class="product-img" alt="<?= htmlspecialchars($row['kala_name']); ?>">
+    </div>
     <div class="product-title"><?= htmlspecialchars($row['kala_name']) ?></div>
-    <div class="product-code">کد کالا: <?= htmlspecialchars($row['id']) ?></div>
-    <div class="product-desc"><?= nl2br(htmlspecialchars($row['info'])) ?></div>
-    <div class="product-price-row">
+    <div class="product-info">کد کالا: <?= htmlspecialchars($row['id']) ?></div>
+    <div class="product-info"><?= nl2br(htmlspecialchars($row['info'])) ?></div>
+    <div class="product-buy">
       <div class="product-price"><?= number_format($row['kala_price']) ?> <span style="font-size:13px">تومان</span></div>
       <form action="add_to_cart.php" method="post" style="display:inline;">
         <input type="hidden" name="product_id" value="<?= $row['id'] ?>">
